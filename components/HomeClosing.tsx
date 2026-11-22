@@ -10,8 +10,9 @@ export async function HomeClosing() {
   // Texto y foto: «Web tatsmood» en WordPress. Listas: menús Collections y Type.
   const [menus, settings] = await Promise.all([getMenusSafe(), getHomeSettings().catch(() => null)]);
 
-  const list = (items: MenuItem[]) => (
-    <ul className="space-y-[5px]">
+  // noTranslate: para las colecciones (nombres propios, sin traducir).
+  const list = (items: MenuItem[], noTranslate = false) => (
+    <ul className="space-y-[5px]" translate={noTranslate ? "no" : undefined}>
       {items.map((item) => (
         <li key={item.href + item.label}>
           <MenuLink item={item} className="transition-opacity hover:opacity-60 duration-300" />
@@ -40,7 +41,7 @@ export async function HomeClosing() {
         <div className="mt-[44px] grid grid-cols-2 gap-6 lg:mt-0 lg:contents">
           <div className="flex flex-col gap-[8px] lg:absolute lg:left-[54.73%] lg:top-0 lg:flex-row lg:gap-[15px]">
             <p>Collections</p>
-            {list(menus.colecciones)}
+            {list(menus.colecciones, true)}
           </div>
           <div className="flex flex-col gap-[8px] lg:absolute lg:left-[71.54%] lg:top-0 lg:flex-row lg:gap-[15px]">
             <p>Type</p>

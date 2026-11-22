@@ -114,9 +114,6 @@ select:disabled {
     color: var(--color-foreground);
     mix-blend-mode: normal;
   }
-  body:has([data-solid-header]:not([style*="none"])) header.group\/header img[alt="tatsmood"] {
-    filter: invert(1);
-  }
 }
 
 /* Móvil: sin el recuadro gris/azul que pinta el navegador al tocar (o al deslizar el dedo

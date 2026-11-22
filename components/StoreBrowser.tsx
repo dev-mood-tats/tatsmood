@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import type { WCCategory, WCProduct } from "@/lib/woocommerce/types";
 import { ProductGrid } from "./ProductGrid";
+import { noTranslate } from "@/lib/navigation";
 
 // Tienda con el filtro de categorías "tipo AJAX", como en la web real: todos los
 // productos llegan una sola vez y al pulsar un filtro se filtran al momento en el
@@ -63,7 +64,8 @@ export function StoreBrowser({
       type="button"
       onClick={() => select(slug)}
       aria-pressed={active === slug}
-      className={`whitespace-nowrap py-2 transition-colors lg:px-2 ${active === slug ? "text-foreground" : "text-muted hover:text-foreground"} duration-300`}
+      translate={noTranslate(label) ? "no" : undefined}
+      className={`whitespace-nowrap py-2 transition-colors first-letter:uppercase lg:px-2 ${active === slug ? "text-foreground" : "text-muted hover:text-foreground"} duration-300`}
     >
       {label}
     </button>

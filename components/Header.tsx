@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { getCurrentCart } from "@/lib/cart-session";
 import { getMenusSafe } from "@/lib/wordpress/content";
 import { CartDrawer } from "./CartDrawer";
+import { Logo } from "./Logo";
 import { HeaderShell } from "./HeaderShell";
 import { MobileMenu, NavMenu } from "./NavMenu";
 
@@ -30,14 +31,12 @@ export function Header() {
   return (
     <HeaderShell>
       <div className="flex h-[55px] items-center lg:h-16 justify-between px-5 lg:px-[15px]">
-        <Link href="/" className="shrink-0">
-          {/* Logo SVG de la web real, a 80px de ancho. Va en blanco: con el modo de fusión
-              "exclusion" de la cabecera sale negro sobre blanco e invertido sobre fotos. En
-              móvil no hay fusión, así que se invierte a negro; en las fichas de producto en
-              móvil (cabecera siempre blanca) también. Es un SVG: <img> normal (next/image
-              no lo optimizaría). */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/tatsmood-logo.svg" alt="tatsmood" width={80} height={29} className="h-auto w-[60px] group-data-[scrolled=true]/header:invert lg:w-20 lg:group-data-[scrolled=true]/header:invert-0" />
+        <Link href="/" className="shrink-0" translate="no">
+          {/* Logo de la web real, a 60px de ancho en móvil y 80px en escritorio, del color del
+              texto de la cabecera (components/Logo.tsx): blanco con el modo de fusión
+              «exclusion» (negro sobre blanco e invertido sobre fotos) y negro cuando la
+              cabecera es blanca (al hacer scroll en móvil y en las fichas en móvil). */}
+          <Logo className="block h-auto w-[60px] lg:w-20" />
         </Link>
         <Suspense
           fallback={
@@ -45,7 +44,8 @@ export function Header() {
               <span className="hidden lg:inline">Search</span>
               <span className="hidden lg:inline">Menu</span>
               <span>
-                <span className="hidden lg:inline">Cart </span>(·)
+                <span className="hidden lg:mr-[0.25em] lg:inline">Cart</span>
+                <span translate="no">(·)</span>
               </span>
             </nav>
           }

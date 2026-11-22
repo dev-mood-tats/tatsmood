@@ -137,7 +137,13 @@ export function CartDrawer({ cart: initialCart }: { cart: Cart | null }) {
         aria-haspopup="dialog"
         aria-controls="cart-drawer"
       >
-        <span className="hidden lg:inline">Cart </span>({cart ? count : "!"})
+        <span className="hidden lg:mr-[0.25em] lg:inline">Cart</span>
+        {/* El espacio entre «Cart» y «(3)» es un margen y no un espacio en el texto: el
+            traductor del navegador quita los espacios del final y salía «Carro(0)». */}
+        {/* Un solo texto y sin traducir: la traducción automática del navegador separaba
+            «(», el número y «)» con espacios y, al cambiar el carrito, React actualizaba un
+            texto que el traductor ya había sustituido y el número no cambiaba. */}
+        <span translate="no">{`(${cart ? count : "!"})`}</span>
       </button>
 
       {mounted &&
@@ -238,7 +244,7 @@ export function CartDrawer({ cart: initialCart }: { cart: Cart | null }) {
                                   >
                                     <IconMinus />
                                   </QtyButton>
-                                  <span className="w-6 text-center" aria-live="polite">
+                                  <span className="w-6 text-center" aria-live="polite" translate="no">
                                     {item.quantity}
                                   </span>
                                   <QtyButton

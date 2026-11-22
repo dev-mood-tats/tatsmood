@@ -129,7 +129,8 @@ export function NavMenu({ menus }: { menus: Menus }) {
             }`}
           >
             {[menus.tienda, menus.colecciones, menus.redes].map((items, i) => (
-              <ul key={i}>
+              // Los nombres de las colecciones (i === 1) no se traducen: son nombres propios.
+              <ul key={i} translate={i === 1 ? "no" : undefined}>
                 {items.map((item) => (
                   <li key={item.href + item.label}>
                     <MenuLink item={item} onClick={item.external ? undefined : closeAll} className="transition-opacity hover:opacity-60 duration-300" />
@@ -277,7 +278,8 @@ export function MobileMenu({ menus }: { menus: Menus }) {
                   collectionsOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                 }`}
               >
-                <ul className="overflow-hidden leading-[27px]" inert={!collectionsOpen}>
+                {/* Nombres de colecciones: nombres propios, sin traducir. */}
+                <ul className="overflow-hidden leading-[27px]" inert={!collectionsOpen} translate="no">
                   {menus.colecciones.map((item) => (
                     <li key={item.href + item.label}>
                       <MenuLink item={item} onClick={item.external ? undefined : () => closeAfterNavigation(item.href)} />

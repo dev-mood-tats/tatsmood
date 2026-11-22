@@ -35,3 +35,10 @@ export function sortProductsByType(products: WCProduct[]) {
     .sort((a, b) => a.rank - b.rank || a.i - b.i)
     .map(({ p }) => p);
 }
+
+/**
+ * Textos que la traducción automática del navegador estropea y se dejan en inglés:
+ * «Prints» salía como «Huellas dactilares». Se usa en los menús y en el filtro de la tienda.
+ */
+const KEEP_IN_ENGLISH = new Set(["prints"]);
+export const noTranslate = (label: string) => KEEP_IN_ENGLISH.has(label.trim().toLowerCase());
