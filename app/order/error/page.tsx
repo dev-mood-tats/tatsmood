@@ -48,7 +48,7 @@ async function OrderError({ searchParams }: { searchParams: PageProps<"/order/er
           Back to the store
         </Link>
       </div>
-      <p className="mt-12">If the problem persists, write to us at hello@tatsmood.com.</p>
+      <p className="mt-12">If the problem persists, write to us at tatsmood@gmail.com.</p>
     </>
   );
 }
