@@ -33,9 +33,20 @@ interface RawMeta {
   key: string;
   value: unknown;
 }
+/** Foto de ACF que WordPress añade ya resuelta al producto (mu-plugins/tatsmood-content.php). */
+interface RawProductMedia {
+  id: number;
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+  focal?: [number, number];
+  srcset?: string;
+}
 interface RawProduct {
   id: number;
   meta_data?: RawMeta[];
+  tatsmood_media?: RawProductMedia[];
 }
 
 function metaMap(raw: RawProduct): Record<string, string> {
@@ -105,6 +116,13 @@ export async function resolveAcfForProducts(raws: RawProduct[]): Promise<Record<
     }
   }
   const mediaMap = await fetchMediaMap(allIds);
+  // Las fotos que /wp/v2/media no da (las subidas a un producto en borrador: vista previa)
+  // se cogen de las que WordPress manda junto al producto.
+  for (const raw of raws) {
+    for (const m of raw.tatsmood_media ?? []) {
+      mediaMap[m.id] ??= { id: m.id, src: m.url, name: "", alt: m.alt ?? "", width: m.width, height: m.height, focal: m.focal, srcset: m.srcset || undefined };
+    }
+  }
 
   const out: Record<number, WCProductAcf> = {};
   for (const { id, meta } of metas) {
