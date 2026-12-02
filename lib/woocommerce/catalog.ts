@@ -109,3 +109,20 @@ export async function getProductsInOrder(ids: number[]): Promise<WCProduct[]> {
   const products = await getProducts({ include: ids.slice(0, 100), perPage: Math.min(ids.length, 100) });
   return products.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
 }
+
+/**
+ * Producto por id en cualquier estado (borrador, pendiente, privado…), sin caché: para la
+ * vista previa desde WordPress (app/preview/product/[id]). La API de WooCommerce con las
+ * claves del servidor sí devuelve los borradores; la web pública nunca los pide.
+ */
+export async function getProductForPreview(id: number): Promise<WCProduct | null> {
+  const raw = await wooFetch<RawWCProduct>(`/products/${id}`).catch(() => null);
+  if (!raw?.id) return null;
+  const [[product], images] = await Promise.all([withAcf([raw]), withImageSizes(raw.images)]);
+  return { ...product, images };
+}
+
+/** Variaciones de un producto sin caché (vista previa: pueden haber cambiado hace un momento). */
+export async function getProductVariationsForPreview(productId: number) {
+  return wooFetch<WCVariation[]>(`/products/${productId}/variations`, { query: { per_page: 100 } }).catch(() => []);
+}
