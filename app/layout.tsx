@@ -32,6 +32,8 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
+  // Verificación del dominio en Meta (portfolio tatsmood → Seguridad de la marca → Dominios).
+  other: { "facebook-domain-verification": "v6xaz43n4ujgxt6p01vddqt04mnkyb" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
