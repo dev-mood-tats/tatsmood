@@ -7,6 +7,7 @@ import { RevealImages } from "@/components/RevealImages";
 import { CookieBanner } from "@/components/CookieBanner";
 import { PressFeedback } from "@/components/PressFeedback";
 import { ConsentScripts } from "@/components/ConsentScripts";
+import { MetaPageViews } from "@/components/MetaPixel";
 import { SITE_NAME, siteUrl } from "@/lib/seo";
 import "./globals.css";
 import "./wp-content.css";
@@ -48,6 +49,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <RevealImages />
         <CookieBanner />
         <ConsentScripts />
+        {/* PageView del píxel de Meta al navegar (usa la ruta: dentro de <Suspense>). */}
+        <Suspense fallback={null}>
+          <MetaPageViews />
+        </Suspense>
         <PressFeedback />
       </body>
     </html>

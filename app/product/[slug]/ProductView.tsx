@@ -4,6 +4,7 @@ import { Price } from "@/components/Price";
 import { ProductAccordion } from "@/components/ProductAccordion";
 import { ProductMainImages, ProductShootImages } from "@/components/ProductGallery";
 import { RelatedProductsGrid } from "@/components/RelatedProducts";
+import { MetaViewContent } from "@/components/MetaPixel";
 import { getProducts, getProductsInOrder } from "@/lib/woocommerce/catalog";
 import { getCollections } from "@/lib/wordpress/content";
 import type { WCProduct, WCVariation } from "@/lib/woocommerce/types";
@@ -91,7 +92,15 @@ export function ProductView({ product, variations, preview = false }: { product:
           Preview · {product.status === "publish" ? "published" : product.status} · only visible with the link from WordPress
         </p>
       ) : (
-        <ProductJsonLd product={product} />
+        <>
+          <ProductJsonLd product={product} />
+          <MetaViewContent
+            contentId={product.meta_content_id}
+            variable={product.type === "variable"}
+            name={product.name}
+            price={Number(product.price) || 0}
+          />
+        </>
       )}
       <div className="flex flex-col lg:flex-row-reverse">
         <div className="lg:w-2/3">

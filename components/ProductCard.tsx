@@ -59,7 +59,7 @@ export function ProductCard({ product, appearOrder }: { product: WCProduct; appe
   function handleSimpleAdd(e: React.MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
-    addToCart({ ...baseOptimistic, productId: product.id, unitPrice: Number(product.price) || 0, variation: [] });
+    addToCart({ ...baseOptimistic, productId: product.id, unitPrice: Number(product.price) || 0, variation: [], metaContentId: product.meta_content_id });
   }
 
   async function handleSizeClick(e: React.MouseEvent, option: string) {
@@ -77,6 +77,7 @@ export function ProductCard({ product, appearOrder }: { product: WCProduct; appe
       productId: variation.id,
       unitPrice: Number(variation.price) || Number(product.price) || 0,
       variation: [{ attribute: sizeAttribute.name, value: option }],
+      metaContentId: variation.meta_content_id,
     });
   }
 

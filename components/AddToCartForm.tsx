@@ -60,6 +60,7 @@ export function AddToCartForm({
       image: smallestImageSrc(product.images[0]),
       unitPrice: Number(matchedVariation?.price ?? product.price) || 0,
       variation: variantAttributes.map((attr) => ({ attribute: attr.name, value: selected[attr.name] })),
+      metaContentId: isVariable ? matchedVariation?.meta_content_id : product.meta_content_id,
     });
   }
 

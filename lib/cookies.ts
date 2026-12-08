@@ -21,7 +21,8 @@ export type CookieCategory = {
 };
 
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
-export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+/** Píxel de Meta «Datos de Tatsmood» (el mismo que usa el plugin de WooCommerce en el checkout). */
+export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "1275677591208055";
 
 const necessary: CookieCategory = {
   id: "necessary",

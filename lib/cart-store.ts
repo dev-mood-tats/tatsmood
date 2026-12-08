@@ -3,6 +3,7 @@
 import type { Cart, CartItem } from "@/lib/store-api";
 import type { CartActionState } from "@/lib/actions/cart";
 import { addToCartRequest } from "@/lib/cart-client";
+import { trackMeta } from "@/lib/meta-pixel";
 
 // Estado del carrito en el navegador, compartido por la cabecera, el carrito lateral y
 // los botones de añadir. El servidor da el carrito inicial; a partir de ahí cada cambio:
@@ -109,6 +110,8 @@ export type OptimisticProduct = {
   image: string | null;
   unitPrice: number;
   variation: { attribute: string; value: string }[];
+  /** Id en el catálogo de Meta del producto o de la talla añadida (para el evento AddToCart). */
+  metaContentId?: string;
 };
 
 /** Carrito con una unidad más del producto (o una línea nueva provisional). */
@@ -153,5 +156,16 @@ export function addToCart(p: OptimisticProduct) {
     () => addToCartRequest(p.productId, 1),
   );
   window.setTimeout(() => setCartOpen(true), 500);
+  // Píxel de Meta (lib/meta-pixel.ts): el AddToCart se cuenta aquí, en el navegador.
+  if (p.metaContentId) {
+    trackMeta("AddToCart", {
+      content_ids: [p.metaContentId],
+      content_type: "product",
+      content_name: p.name,
+      value: p.unitPrice,
+      currency: "EUR",
+      contents: [{ id: p.metaContentId, quantity: 1 }],
+    });
+  }
   return job;
 }

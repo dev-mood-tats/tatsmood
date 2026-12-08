@@ -39,6 +39,8 @@ export interface WCProduct {
   /** Campos ACF del grupo "Single product" (imagen de hover, galería shoot_1-4, acordeones). */
   acf: import("./acf").WCProductAcf;
   id: number;
+  /** Identificador del producto en el catálogo de Meta (lo calcula WordPress: tatsmood-headless.php). */
+  meta_content_id?: string;
   name: string;
   slug: string;
   permalink: string;
@@ -69,6 +71,8 @@ export interface WCProduct {
 // un producto con su propio id: se añade al carrito igual que un producto simple.
 export interface WCVariation {
   id: number;
+  /** Identificador de la variación en el catálogo de Meta (lo calcula WordPress). */
+  meta_content_id?: string;
   price: string;
   regular_price: string;
   sale_price: string;
