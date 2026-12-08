@@ -25,10 +25,29 @@ export function getConsent(): Consent | null {
   }
 }
 
+/**
+ * Guarda la cookie para todo el dominio (.tatsmood.com): así el checkout de WordPress
+ * (shop.tatsmood.com) también sabe qué ha aceptado el visitante y no carga el píxel de Meta
+ * sin permiso (mu-plugins/tatsmood-headless.php). En local (localhost), solo para esta web.
+ * Si quedaba la cookie antigua solo de esta web, se borra para que no haya dos.
+ */
+function writeConsentCookie(value: Consent) {
+  const base = location.hostname.split(".").slice(-2).join(".");
+  const shared = location.hostname.endsWith("tatsmood.com") ? `; domain=.${base}` : "";
+  if (shared) document.cookie = `${CONSENT_COOKIE}=; max-age=0; path=/; samesite=lax`;
+  document.cookie = `${CONSENT_COOKIE}=${encodeURIComponent(JSON.stringify(value))}; max-age=${60 * 60 * 24 * 365}; path=/; samesite=lax${shared}`;
+}
+
+/** Pasa la elección ya guardada al formato compartido (visitantes que aceptaron antes del cambio). */
+export function shareSavedConsent() {
+  const saved = getConsent();
+  if (saved) writeConsentCookie(saved);
+}
+
 export function saveConsent(choice: Record<OptionalCategory, boolean>) {
   const previous = getConsent();
   const value: Consent = { ...choice, date: new Date().toISOString() };
-  document.cookie = `${CONSENT_COOKIE}=${encodeURIComponent(JSON.stringify(value))}; max-age=${60 * 60 * 24 * 365}; path=/; samesite=lax`;
+  writeConsentCookie(value);
 
   // Permiso retirado: se borran sus cookies y se recarga para que sus scripts dejen de funcionar.
   const revoked = (Object.keys(CATEGORY_COOKIE_PREFIXES) as OptionalCategory[]).filter((c) => previous?.[c] && !choice[c]);

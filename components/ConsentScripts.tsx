@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
-import { CONSENT_EVENT, getConsent, type Consent } from "@/lib/consent";
+import { CONSENT_EVENT, getConsent, shareSavedConsent, type Consent } from "@/lib/consent";
 import { GA_ID, META_PIXEL_ID } from "@/lib/cookies";
 
 /**
@@ -17,6 +17,7 @@ export function ConsentScripts() {
     // La cookie solo se puede leer en el navegador, después de hidratar.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setConsent(getConsent());
+    shareSavedConsent(); // la elección también vale en el checkout (shop.tatsmood.com)
     const onChange = (e: Event) => setConsent((e as CustomEvent<Consent>).detail);
     window.addEventListener(CONSENT_EVENT, onChange);
     return () => window.removeEventListener(CONSENT_EVENT, onChange);
